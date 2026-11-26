@@ -38,28 +38,7 @@ def infijo_a_postfijo(expresion):
     while pila:
         salida.append(pila.pop())
 
-    return salida  # lista de tokens (no string)
-
-
-def postfijo_a_cuartetos(postfijo, destino="X"):
-    pila = []
-    cuartetos = []
-    n = 0
-
-    for t in postfijo:
-        if t.isalnum():
-            pila.append(t)
-        else:
-            b = pila.pop()
-            a = pila.pop()
-            n += 1
-            temp = f"T{n}"
-            cuartetos.append((t, a, b, temp))
-            pila.append(temp)
-
-    # Cuarteto final: asignación al destino
-    cuartetos.append(("=", pila.pop(), "_", destino))
-    return cuartetos
+    return salida  # lista de tokens
 
 
 # Pruebas de ejecución
