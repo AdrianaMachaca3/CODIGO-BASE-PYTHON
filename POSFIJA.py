@@ -41,9 +41,36 @@ def infijo_a_postfijo(expresion):
     return salida  # lista de tokens
 
 
+
+def postfijo_a_cuartetos(postfijo, destino="X"):
+    pila = []
+    cuartetos = []
+    n = 0
+
+    for t in postfijo:
+        if t.isalnum():
+            pila.append(t)
+        else:
+            b = pila.pop()
+            a = pila.pop()
+            n += 1
+            temp = f"T{n}"
+            cuartetos.append((t, a, b, temp))
+            pila.append(temp)
+
+    # Cuarteto final: asignación al destino
+    cuartetos.append(("=", pila.pop(), "_", destino))
+    return cuartetos
+
 # Pruebas de ejecución
 if __name__ == "__main__":
     ejemplo = "A + B * C ^ D - E"
 
-    resultado = infijo_a_postfijo(ejemplo)  
-    print(f"Infijo: {ejemplo} -> Postfijo: {resultado}") 
+    postfijo = infijo_a_postfijo(ejemplo)
+    cuartetos = postfijo_a_cuartetos(postfijo)
+
+    print(f"Infijo: {ejemplo}")
+    print("Postfijo:", "".join(postfijo))
+    print("Cuartetos:")
+    for c in cuartetos:
+        print(c)
